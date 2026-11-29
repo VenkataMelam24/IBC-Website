@@ -1,36 +1,110 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# IBC — Indian Biryani Company Website
 
-## Getting Started
+Public restaurant site + admin CRM for Indian Biryani Company (Berlin). Built with Next.js (App Router), Tailwind CSS, and Supabase.
 
-First, run the development server:
+## Tech stack
+
+- **Next.js 16** (App Router, Turbopack) + **React 19** + **TypeScript**
+- **Tailwind CSS v4** for styling, **Framer Motion** for animation
+- **Supabase** — database for enquiries, orders, invoices, menu prices
+- **Nodemailer** — transactional emails (catering enquiries, quotes, invoices)
+- **@react-pdf/renderer** — generates invoice PDFs
+- **shadcn/ui** + Radix primitives for base components
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). The dev server uses Turbopack.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build   # production build
+npm run start   # run the production build
+npm run lint    # eslint
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment variables
 
-## Learn More
+Create `.env.local` (gitignored) with:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+# Outgoing email (enquiries, quotes, invoices)
+SMTP_HOST=
+SMTP_PORT=
+SMTP_USER=
+SMTP_PASSWORD=
+IBC_EMAIL=
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Supabase (enquiries, orders, invoices, menu prices)
+SUPABASE_URL=
+SUPABASE_ANON_KEY=
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+# Admin dashboard auth
+ADMIN_PASSWORD=
+ADMIN_TOKEN=
+```
 
-## Deploy on Vercel
+Without these, the public site still runs, but catering bookings, emails, and the admin dashboard won't work.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Project structure
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/
+├── app/
+│   ├── (site)/              # Public-facing pages
+│   │   ├── page.tsx         # Home
+│   │   ├── about/
+│   │   ├── menu/
+│   │   ├── catering/        # Catering info + booking form (catering/book)
+│   │   └── branch(es)/      # Branch locator / detail pages
+│   │
+│   ├── admin/
+│   │   ├── page.tsx         # Admin login
+│   │   └── dashboard/       # Protected CRM (see Auth below)
+│   │       ├── enquiries/        # Catering enquiries + quote builder
+│   │       ├── new-quote/        # Custom quote wizard
+│   │       ├── invoices/         # Create / edit / list invoices (PDF)
+│   │       ├── orders/           # Order status management
+│   │       ├── menu-prices/      # Edit menu item prices
+│   │       ├── history/          # Past activity
+│   │       └── settings/         # Company settings (used on invoices)
+│   │
+│   └── api/
+│       ├── admin/            # Auth, invoices, custom quotes, menu items, settings
+│       └── catering-booking/ # Public catering booking submissions
+│
+├── components/
+│   ├── layout/        # Navbar, footer, mobile bottom tab bar
+│   ├── sections/      # Homepage/landing sections (hero, brand story, dishes, etc.)
+│   ├── menu/          # Menu page components
+│   └── ui/            # Shared UI primitives (button, carousel, etc.)
+│
+├── data/              # Static content: menu.ts, catering-menu.ts, branches.ts, navigation.ts
+│                      # Edit these to change menu items, prices shown by default, branch info, nav links
+│
+├── lib/
+│   ├── supabase.ts    # Supabase client
+│   └── invoice-pdf.tsx # PDF invoice template (react-pdf)
+│
+└── middleware.ts      # Protects /admin/dashboard/* via session cookie vs ADMIN_TOKEN
+```
+
+## Admin dashboard
+
+- Log in at `/admin` with `ADMIN_PASSWORD`. A session cookie (`ibc_admin_session`) is checked against `ADMIN_TOKEN` by `middleware.ts` to guard every `/admin/dashboard/*` route.
+- From the dashboard you can manage catering enquiries, build and send custom quotes, create/edit invoices (download as PDF or email), update menu prices, and review order history.
+
+## Content edits (no code changes needed for most)
+
+- **Menu items/prices**: `src/data/menu.ts`
+- **Catering menu**: `src/data/catering-menu.ts`
+- **Branch info** (address, phone, hours): `src/data/branches.ts`
+- **Nav links**: `src/data/navigation.ts`
+- **Images**: `public/images/`
+
+## Deployment
+
+Deployed as a standard Next.js app (e.g. Vercel). Make sure all environment variables above are set in the hosting provider before deploying.
