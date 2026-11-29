@@ -55,7 +55,7 @@ export function Navbar() {
             if (pathname === "/catering" || pathname.startsWith("/catering/"))
               return <Link href="/catering/book" className={btnClass}>Book Catering</Link>;
             return (
-              <a href="https://www.quandoo.de/en/place/ibc-indian-biryani-company-86312" target="_blank" rel="noopener noreferrer" className={btnClass}>
+              <a href="https://reservations.allo.restaurant/de/ibc-indian-biryani-company" target="_blank" rel="noopener noreferrer" className={btnClass}>
                 Book a Table
               </a>
             );
@@ -88,7 +88,7 @@ export function Navbar() {
 
           <div className="flex items-center gap-3">
             <a
-              href="https://www.quandoo.de/en/place/ibc-indian-biryani-company-86312"
+              href="https://reservations.allo.restaurant/de/ibc-indian-biryani-company"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex h-10 items-center rounded border-2 border-primary px-5 text-sm font-bold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"

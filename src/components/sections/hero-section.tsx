@@ -11,7 +11,7 @@ const slides = [
     headline: "Fresh Indian\nFlavours.",
     body: "Welcome to IBC. Biryanis, Curries & More. For dine-in, takeaway, delivery, or catering for your family, team, or event.",
     cta1: { label: "Order Now",    href: "/#order-online" },
-    cta2: { label: "Book a Table", href: "https://www.quandoo.de/en/place/ibc-indian-biryani-company-86312", external: true },
+    cta2: { label: "Book a Table", href: "https://reservations.allo.restaurant/de/ibc-indian-biryani-company", external: true },
     bg: "video" as const,
   },
   {
