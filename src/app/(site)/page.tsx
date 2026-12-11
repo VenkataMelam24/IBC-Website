@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { BrandStorySection } from "@/components/sections/brand-story-section";
 import { OrderOnlineSection } from "@/components/sections/order-online-section";
-import { HeroSection } from "@/components/sections/hero-section";
+import { ScrollStorySection } from "@/components/sections/scroll-story-section";
 import { SignatureDishesSection } from "@/components/sections/signature-dishes-section";
 
 export const metadata: Metadata = {
@@ -72,7 +72,7 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(restaurantSchema) }}
       />
-      <HeroSection />
+      <ScrollStorySection />
       <BrandStorySection />
       <SignatureDishesSection />
       <OrderOnlineSection />
