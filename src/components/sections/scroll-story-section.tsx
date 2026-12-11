@@ -37,6 +37,9 @@ function mix(a: number[], b: number[], t: number) {
 // Length (in frames) of the dissolves between scenes.
 const XFADE = 12;
 
+// The heading sits over the opening spices shot and fades out by this frame.
+const HEADING_FADE_END = 20;
+
 function fillFor(frame: number) {
   if (frame < SEG.oven - XFADE) return FILL.cream;
   if (frame < SEG.oven) return mix(FILL.cream, FILL.steel, (frame - (SEG.oven - XFADE)) / XFADE);
@@ -68,6 +71,7 @@ function AnimatedStory() {
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
+  const headingRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -169,6 +173,7 @@ function AnimatedStory() {
         draw(shown);
       }
       if (progressRef.current) progressRef.current.style.transform = `scaleX(${p})`;
+      if (headingRef.current) headingRef.current.style.opacity = String(clamp(1 - shown / HEADING_FADE_END));
       if (shown !== target) raf = requestAnimationFrame(tick);
     }
 
@@ -226,7 +231,20 @@ function AnimatedStory() {
       >
         <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" aria-hidden="true" />
 
-        <h1 className="sr-only">IBC – Indian Biryani Company Berlin: fresh dum biryani</h1>
+        {/* Headline over the opening spices shot — fades out as the story moves on. */}
+        <div
+          ref={headingRef}
+          className="pointer-events-none absolute inset-x-0 top-8 flex justify-center px-6 text-center md:top-14"
+        >
+          <div>
+            <h1 className="font-heading text-3xl font-bold leading-[1.2] text-primary drop-shadow-sm md:text-5xl">
+              Rooted in Real
+              <br />
+              Indian Flavour.
+            </h1>
+            <div className="mx-auto mt-3 h-1 w-16 bg-primary md:w-20" />
+          </div>
+        </div>
 
         {/* Progress bar */}
         <div className="absolute inset-x-0 top-0 h-0.5 bg-border/40">
@@ -240,13 +258,22 @@ function AnimatedStory() {
 function StaticStory() {
   return (
     <section className="relative isolate h-[76vh] overflow-hidden" aria-label="IBC biryani">
-      <h1 className="sr-only">IBC – Indian Biryani Company Berlin: fresh dum biryani</h1>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/scroll-story/poster.webp"
         alt="Chicken dum biryani in a copper pot with a chicken leg piece on top"
         className="absolute inset-0 h-full w-full object-cover"
       />
+      <div className="absolute inset-x-0 top-8 flex justify-center px-6 text-center md:top-14">
+        <div>
+          <h1 className="font-heading text-3xl font-bold leading-[1.2] text-primary drop-shadow-sm md:text-5xl">
+            Rooted in Real
+            <br />
+            Indian Flavour.
+          </h1>
+          <div className="mx-auto mt-3 h-1 w-16 bg-primary md:w-20" />
+        </div>
+      </div>
     </section>
   );
 }
